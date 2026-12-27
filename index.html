@@ -9,7 +9,6 @@ body{width:min(1060px,93%)}header div{margin-left:auto;background:#e9e8e2;border
 <div id="grid">
 <article><h2><b>01</b><span></span></h2>
 <div class=row><input type=url placeholder="https://youtu.be/…" aria-label="YouTube URL"><button id=reset>×</button></div>
-<details><summary></summary><textarea rows=5></textarea></details>
 <footer><button id=demo></button><button id=run></button></footer><aside role=status></aside></article>
 <article><h2><b>02</b><span></span></h2><div></div></article>
 <article><h2><b>03</b><span></span></h2><div></div></article>
@@ -55,10 +54,10 @@ function analyze(data){
 }
 function add(parent,tag,s){let el=document.createElement(tag);el.textContent=s;parent.append(el);return el}
 const pack={
-RU:`Анализ YouTube|От ссылки к конспекту и практическим идеям.|Вставьте ссылку|Раскрытие темы|Основные тезисы|Где это применить|Добавить расшифровку|Вставьте текст видео с таймкодами или без них|▷ Пример|Анализировать →|Здесь появятся ключевая мысль и контекст ролика.|Здесь будут важные фразы из видео и доступные таймкоды.|Здесь появятся способы использовать идеи из ролика.|Проверьте ссылку YouTube.|Добавьте больше текста для анализа.|Не удалось загрузить субтитры. Скопируйте расшифровку из описания YouTube и вставьте её выше.|↓ Скачать конспект|Язык субтитров зависит от YouTube. Вставленный текст сохраняет исходный язык.|Анализируем…|Для учёбы|Сделайте карточку для самопроверки. На обороте запишите мысль «%»|Для обсуждения|Предложите команде найти пример и контрпример для тезиса «%»|Для личного плана|Выберите одно действие на неделю и запишите, как проверите результат. Ориентир — «%»|Повторение с интервалами помогает запоминать материал надолго. Интервалы между занятиями увеличивают постепенно. Повторение через день помогает выявить пробелы в знаниях. Самопроверка укрепляет память лучше, чем перечитывание. После ошибки стоит повторить материал на следующий день.|Очистить|Нет других фраз. Добавьте больше текста.|На занятиях|Составьте расписание повторений на завтра и через неделю. Перед каждым повторением пройдите короткий тест без подсказок.`,
-EN:`YouTube analysis|Turn one video into notes and practical ideas.|Paste a link|Topic overview|Key points|Where to apply it|Add a transcript|Paste the transcript with or without timestamps|▷ Example|Analyze →|The main idea and supporting context will appear here.|Important excerpts and available timestamps will appear here.|Explore ways to put the ideas into practice.|Check the YouTube link.|Add more text for analysis.|Could not load captions. Copy the transcript from the YouTube description and paste it above.|↓ Download notes|Caption languages depend on YouTube. Pasted text stays in its original language.|Analyzing…|Study|Make a flashcard. Put this idea on the back: “%”|Team discussion|Ask your team for an example and a counterexample to this claim: “%”|Personal plan|Choose one action for the week and decide how to measure its impact. Use this idea: “%”|Spaced repetition helps you remember material over time. Gradually increase the intervals between study sessions. Repetition after one day reveals gaps in knowledge. Self-testing strengthens memory more than rereading. After a mistake, review the material the next day.|Clear|No other excerpts. Add more text.|In class|Schedule reviews for tomorrow and next week. Start each session with a short closed-book quiz.`,
-PL:`Analiza YouTube|Zamień film w notatki i praktyczne pomysły.|Wklej link|Omówienie tematu|Główne tezy|Gdzie to zastosować|Dodaj transkrypcję|Wklej tekst ze znacznikami czasu lub bez nich|▷ Przykład|Analizuj →|Tutaj pojawi się główna myśl filmu wraz z kontekstem.|Tutaj pojawią się ważne fragmenty i dostępne znaczniki czasu.|Tutaj znajdziesz sposoby wykorzystania pomysłów z filmu.|Sprawdź link do YouTube.|Dodaj więcej tekstu do analizy.|Nie udało się pobrać napisów. Skopiuj transkrypcję z opisu filmu i wklej ją powyżej.|↓ Pobierz notatki|Dostępność napisów zależy od YouTube. Wklejony tekst zachowuje oryginalny język.|Analizowanie…|Nauka|Przygotuj fiszkę. Na odwrocie zapisz myśl „%”|Dyskusja w zespole|Poproś zespół o przykład i kontrprzykład dla tezy „%”|Plan osobisty|Wybierz jedno działanie na tydzień i ustal, jak zmierzysz efekt. Punkt wyjścia to „%”|Powtórki w odstępach czasu pomagają zapamiętać materiał na dłużej. Stopniowo wydłużaj odstępy między sesjami nauki. Powtórki po jednym dniu ujawniają luki w wiedzy. Samodzielne testy wzmacniają pamięć skuteczniej niż ponowne czytanie. Po błędzie warto powtórzyć materiał następnego dnia.|Wyczyść|Brak innych fragmentów. Dodaj więcej tekstu.|Na zajęciach|Zaplanuj powtórki na jutro i za tydzień. Każdą sesję zacznij od krótkiego testu bez podpowiedzi.`}
-const q=s=>document.querySelector(s),url=q('input'),txt=q('textarea'),msg=q('aside'),out=[...document.querySelectorAll('article:not(:first-child)>div')]
+RU:`Анализ YouTube|От ссылки к конспекту и практическим идеям.|Вставьте ссылку|Раскрытие темы|Основные тезисы|Где это применить|Источник — субтитры YouTube|Разбор только по описанию автора.|▷ Пример|Анализировать →|Здесь появятся ключевая мысль и контекст ролика.|Здесь будут важные фразы из видео и доступные таймкоды.|Здесь появятся способы использовать идеи из ролика.|Проверьте ссылку YouTube.|Добавьте больше текста для анализа.|YouTube не предоставил данные. Проверьте доступ к ролику или запустите приложение локально.|↓ Скачать конспект|Субтитры загружаются автоматически. Если их нет, используем подробное описание ролика.|Анализируем…|Для учёбы|Сделайте карточку для самопроверки. На обороте запишите мысль «%»|Для обсуждения|Предложите команде найти пример и контрпример для тезиса «%»|Для личного плана|Выберите одно действие на неделю и запишите, как проверите результат. Ориентир — «%»|Повторение с интервалами помогает запоминать материал надолго. Интервалы между занятиями увеличивают постепенно. Повторение через день помогает выявить пробелы в знаниях. Самопроверка укрепляет память лучше, чем перечитывание. После ошибки стоит повторить материал на следующий день.|Очистить|Нет других фраз. Добавьте больше текста.|На занятиях|Составьте расписание повторений на завтра и через неделю. Перед каждым повторением пройдите короткий тест без подсказок.`,
+EN:`YouTube analysis|Turn one video into notes and practical ideas.|Paste a link|Topic overview|Key points|Where to apply it|Source — YouTube captions|Based only on the video description.|▷ Example|Analyze →|The main idea and supporting context will appear here.|Important excerpts and available timestamps will appear here.|Explore ways to put the ideas into practice.|Check the YouTube link.|Add more text for analysis.|YouTube data unavailable. Check access or run the app locally.|↓ Download notes|Captions are loaded automatically. A detailed video description is used if captions are unavailable.|Analyzing…|Study|Make a flashcard. Put this idea on the back: “%”|Team discussion|Ask your team for an example and a counterexample to this claim: “%”|Personal plan|Choose one action for the week and decide how to measure its impact. Use this idea: “%”|Spaced repetition helps you remember material over time. Gradually increase the intervals between study sessions. Repetition after one day reveals gaps in knowledge. Self-testing strengthens memory more than rereading. After a mistake, review the material the next day.|Clear|No other excerpts. Add more text.|In class|Schedule reviews for tomorrow and next week. Start each session with a short closed-book quiz.`,
+PL:`Analiza YouTube|Zamień film w notatki i praktyczne pomysły.|Wklej link|Omówienie tematu|Główne tezy|Gdzie to zastosować|Źródło — napisy YouTube|Analiza wyłącznie na podstawie opisu filmu.|▷ Przykład|Analizuj →|Tutaj pojawi się główna myśl filmu wraz z kontekstem.|Tutaj pojawią się ważne fragmenty i dostępne znaczniki czasu.|Tutaj znajdziesz sposoby wykorzystania pomysłów z filmu.|Sprawdź link do YouTube.|Dodaj więcej tekstu do analizy.|Dane YouTube są niedostępne. Sprawdź dostęp lub uruchom aplikację lokalnie.|↓ Pobierz notatki|Napisy pobieramy automatycznie. Jeśli ich nie ma, korzystamy ze szczegółowego opisu filmu.|Analizowanie…|Nauka|Przygotuj fiszkę. Na odwrocie zapisz myśl „%”|Dyskusja w zespole|Poproś zespół o przykład i kontrprzykład dla tezy „%”|Plan osobisty|Wybierz jedno działanie na tydzień i ustal, jak zmierzysz efekt. Punkt wyjścia to „%”|Powtórki w odstępach czasu pomagają zapamiętać materiał na dłużej. Stopniowo wydłużaj odstępy między sesjami nauki. Powtórki po jednym dniu ujawniają luki w wiedzy. Samodzielne testy wzmacniają pamięć skuteczniej niż ponowne czytanie. Po błędzie warto powtórzyć materiał następnego dnia.|Wyczyść|Brak innych fragmentów. Dodaj więcej tekstu.|Na zajęciach|Zaplanuj powtórki na jutro i za tydzień. Każdą sesję zacznij od krótkiego testu bez podpowiedzi.`}
+const q=s=>document.querySelector(s),url=q('input'),msg=q('aside'),out=[...document.querySelectorAll('article:not(:first-child)>div')]
 let L,lang,example=false
 function clearOutput(){
  msg.textContent='';save.hidden=true
@@ -69,27 +68,28 @@ function setLanguage(code){
  document.title=q('h1').textContent=L[0];q('section p').textContent=L[1]
  document.querySelectorAll('header button').forEach(b=>b.classList.toggle('active',b.textContent===code))
  document.querySelectorAll('h2 span').forEach((el,i)=>el.textContent=L[2+i])
- q('summary').textContent=L[6];txt.placeholder=L[7];demo.textContent=L[8];run.textContent=L[9];save.textContent=L[16];q('small').textContent=L[17];reset.title=L[26]
+ demo.textContent=L[8];run.textContent=L[9];save.textContent=L[16];q('small').textContent=L[17];reset.title=L[26]
  let again=!save.hidden
  clearOutput()
  if(example)demo.click();else if(again)run.click()
 }
 document.querySelectorAll('header button').forEach(b=>b.onclick=()=>setLanguage(b.textContent))
-url.oninput=()=>{if(example)txt.value='';example=false;clearOutput()}
-txt.oninput=()=>{example=false;clearOutput()}
-reset.onclick=()=>{url.value=txt.value='';example=false;clearOutput();url.focus()}
-demo.onclick=()=>{example=true;txt.value=L[25];url.value='';q('details').open=true;run.click()}
+url.oninput=()=>{example=false;clearOutput()}
+url.onkeydown=e=>{if(e.key==='Enter')run.click()}
+reset.onclick=()=>{url.value='';url.oninput();url.focus()}
+demo.onclick=()=>{example=true;url.value='';run.click()}
 run.onclick=async()=>{
  clearOutput()
  q('header').inert=q('article').inert=true;run.textContent=L[18]
  try{
  let id=url.value.trim()?video(url.value.trim()):null,data
- if(txt.value.trim())data=parse(txt.value)
+ if(example){data=parse(L[25]);msg.textContent=L[8]}
  else if(!id)throw Error(L[13])
  else try{
  let res=await fetch('/captions/'+lang+'/'+id,{signal:AbortSignal.timeout(24000)})
- data=await res.json()
- }catch{q('details').open=true;throw Error(L[15])}
+ if(!res.ok)throw Error()
+ let result=await res.json();data=result.rows;msg.textContent=result.source==='description'?L[7]:L[6]
+ }catch{throw Error(L[15])}
  let x=analyze(data)
  out.forEach(el=>{el.className='';el.replaceChildren()})
  add(out[0],'strong',x.topic)
@@ -109,6 +109,6 @@ run.onclick=async()=>{
  }catch(e){msg.textContent=e instanceof TypeError?L[13]:e.message}
  finally{q('header').inert=q('article').inert=false;run.textContent=L[9]}
 }
-save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[url.value,...out.map(o=>o.parentElement.innerText)].join('\n\n')],{type:'text/plain'}));a.download='YouTube-'+lang+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[url.value,msg.textContent,...out.map(o=>o.parentElement.innerText)].join('\n\n')],{type:'text/plain'}));a.download='YouTube-'+lang+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 setLanguage('RU')
 </script></html>

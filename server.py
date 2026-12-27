@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 from youtube_transcript_api import YouTubeTranscriptApi
 from requests import Session
+from requests.exceptions import ConnectionError
 
 
 class Client(Session):
@@ -51,13 +52,18 @@ def load(client, video, lang):
 class App(BaseHTTPRequestHandler):
     def do_GET(self):
         match = re.fullmatch('/captions/(ru|en|pl)/([a-zA-Z0-9_-]{11})', self.path)
-        if self.path in ('/', '/index.html'):
+        if self.path == '/Browser.zip':
+            body = Path(__file__).with_name('Browser.zip').read_bytes()
+            mime = 'application/zip'
+        elif self.path.split('?')[0] in ('/', '/index.html'):
             body = Path(__file__).with_name('index.html').read_bytes()
             mime = 'text/html'
         elif match:
             try:
                 with Client() as client:
                     body = json.dumps(load(client, match[2], match[1])).encode()
+            except ConnectionError:
+                return self.send_error(502)
             except Exception:
                 return self.send_error(422)
             mime = 'application/json'

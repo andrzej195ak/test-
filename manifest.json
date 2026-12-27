@@ -1,0 +1,9 @@
+{
+ "manifest_version":3,
+ "name":"Выжимка • YouTube",
+ "version":"1.0.0",
+ "permissions":["scripting"],
+ "host_permissions":["https://www.youtube.com/*"],
+ "action":{"default_title":"Выжимка"},
+ "background":{"service_worker":"open.js"}
+}

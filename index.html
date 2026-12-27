@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Выжимка — анализ YouTube</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(940px,92%);background:#f6f5f0;color:#21211f;font:16px Arial,sans-serif}header,.row,footer,nav{display:flex;align-items:center;gap:14px}header{height:82px;border-bottom:1px solid #dad9d2;font-size:23px;letter-spacing:-1px;font-weight:bold}i{background:#ff582b;color:white;padding:7px 10px;border-radius:11px;font:18px Arial}button,input,textarea{font:inherit;color:inherit;border:none;background:none}button{cursor:pointer;font-size:14px;font-weight:600;padding:10px;border-radius:9px}button:hover{background:#eeeae2}header button,footer button:last-child,nav span{margin-left:auto}section{position:relative;padding:46px 0 32px;overflow:hidden}svg{position:absolute;right:0;top:10px;width:33%;height:90%}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;margin:0 0 14px}p,li{line-height:1.55}section p{color:#65655f;margin:0;max-width:60%}main,article{background:white;border:1px solid #e4e2db;border-radius:22px;padding:26px 32px;box-shadow:0 5px 16px #382c0911;margin-bottom:24px}nav{font-size:20px;font-weight:bold;margin-bottom:22px}nav span{font-size:13px;background:#fff0e8;color:#bc3a10;padding:6px 11px;border-radius:18px}.row{height:56px;background:#fafaf8;border:1px solid #deded8;border-radius:12px;padding:0 10px 0 17px;margin-top:12px}.row:focus-within{border-color:#ff582b}.row b{font:14px monospace;color:#77776f;border-right:1px solid #ddd;padding-right:15px}input{flex:1;min-width:0;outline:none;font-size:15px}.row button{font-size:20px;color:#686862}textarea{width:100%;margin-top:8px;border:1px solid #ccc;padding:12px;border-radius:10px}footer{margin-top:24px}#run{background:#ff5729;padding:16px 25px;color:white;font-size:16px;border-radius:12px}#run:hover{background:#dc4018}small{display:block;color:#716f68;text-align:center;margin:20px 0 40px}a,h3{color:#b43b16}h3{font-size:16px;margin:24px 0 6px}article{overflow-wrap:anywhere}aside{color:#ad3814;line-height:1.6}dialog{border:none;border-radius:18px;width:min(440px,92%)}dialog::backdrop{background:#18181877}button:disabled{opacity:.55}
+@media(max-width:720px){svg{display:none}section p{max-width:none}main,article{padding:18px 13px}.row{gap:5px;padding:0 4px 0 9px}.row b{padding-right:7px}footer{gap:3px}#run{padding:15px 10px;font-size:14px}header{height:65px}section{padding:30px 0}input{font-size:14px}}
+body{width:min(1060px,93%)}header div{margin-left:auto;background:#e9e8e2;border-radius:12px;padding:4px;display:flex}header button{font-size:13px;padding:8px 12px}button.active{background:white;box-shadow:0 2px 4px #0001}section{padding:34px 0}section p{max-width:65%}h1{font-size:clamp(30px,5vw,52px)}#grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{margin:0;padding:24px;min-width:0;min-height:240px}h2{display:flex;align-items:center;margin:0 0 20px;gap:12px;font-size:21px}h2 b{font: bold 14px monospace;color:#bb3811;background:#fff0e8;padding:9px;border-radius:10px}summary{cursor:pointer;font-size:14px;color:#625f58;margin-top:14px}footer{margin-top:14px}#run{padding:13px 18px}.empty{color:#77766f;font-size:15px;line-height:1.55;border-top:1px dashed #deddd7;padding-top:20px}li{margin-bottom:10px}ul{padding-left:20px}aside{font-size:14px}#save{margin:14px auto}small{line-height:1.5}@media(max-width:740px){#grid{grid-template-columns:1fr}article{min-height:0;padding:18px}section p{max-width:none}header{font-size:18px;gap:7px}header button{padding:7px}#run{padding:12px}h2{font-size:19px}}
+</style>
+<header><i>▶</i>Выжимка<div><button>EN</button><button>PL</button><button>RU</button></div></header>
+<section><svg viewBox="0 0 320 180" id=wave></svg><h1></h1><p></p></section>
+<div id="grid">
+<article><h2><b>01</b><span></span></h2>
+<div class=row><input type=url placeholder="https://youtu.be/…" aria-label="YouTube URL"><button id=reset>×</button></div>
+<details><summary></summary><textarea rows=5></textarea></details>
+<footer><button id=demo></button><button id=run></button></footer><aside role=status></aside></article>
+<article><h2><b>02</b><span></span></h2><div></div></article>
+<article><h2><b>03</b><span></span></h2><div></div></article>
+<article><h2><b>04</b><span></span></h2><div></div></article>
+</div>
+<button hidden id=save></button><small></small>
+<script>
+for(let i=0;i<37;i++)wave.innerHTML+='<path fill="none" stroke="#ff5729" stroke-width="1.7" d="M0 '+(107+i*.85)+' C90 '+(115-i*5)+' 90 '+(253-i*4)+' 166 '+(111-i*2)+' S235 '+(147+i*3)+' 320 '+(55+i*1.6)+'"/>'
+function video(s){
+ let u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)
+ let host=u.hostname.replace(/^(www|m|music)\./,''),parts=u.pathname.split('/')
+ let id=host==='youtu.be'?parts[1]:host==='youtube.com'?(parts[1]==='watch'?u.searchParams.get('v'):['shorts','live','embed'].includes(parts[1])&&parts[2]):''
+ if(!/^[\w-]{11}$/.test(id))throw Error(L[13])
+ return id
+}
+function parse(s){
+ let t=null,out=[]
+ for(let line of s.split(/\n/)){
+ let m=line.match(/^\s*\[?((?:\d+:)?\d+:\d\d)\]?\s*/)
+ if(m){t=m[1].split(':').reduce((a,b)=>a*60+Number(b),0);line=line.slice(m[0].length)}
+ out.push([t,line])
+ }return out
+}
+function analyze(data){
+ let phrases=[],buf='',time
+ for(let [t,line] of data){
+ for(let piece of line.split(/(?<=[.!?…])\s+/)){
+ if(!buf)time=t
+ buf=(buf+' '+piece).trim()
+ if(/[.!?…]$/.test(buf)||buf.length>180){phrases.push({time,buf});buf=''}
+ }}
+ if(buf)phrases.push({time,buf})
+ const freq=new Map(),stop=new Set('jest jak się można oraz nie przez przy ten lub dla aby tylko kiedy które który tego that the and for with you your are was can has from для как что это или при так уже они его она был чем где все вот тут помогает когда чтобы если будет можно очень потому этого только также есть который которые даже просто больше после здесь сейчас нужно надо было этого такой этом еще ещё свои всех один меня себя какие видео этом this that with have from your what about they will then into just'.split(' '))
+ for(let p of phrases){
+ p.keys=new Set((p.buf.toLowerCase().match(/[а-яёa-ząćęłńóśźż0-9]{3,}/gi)||[]).filter(w=>!stop.has(w)))
+ for(let w of p.keys)freq.set(w,(freq.get(w)||0)+1)
+ }
+ if(freq.size<4)throw Error(L[14])
+ const keys=[...freq.keys()].sort((a,b)=>freq.get(b)-freq.get(a)).slice(0,8)
+ for(let p of phrases)p.score=[...p.keys].reduce((a,w)=>a+freq.get(w),0)/Math.sqrt(4+p.keys.size)
+ let best=[...new Map(phrases.sort((a,b)=>b.score-a.score).map(p=>[p.buf,p])).values()]
+ return {words:[...freq.keys()],keys,topic:best[0].buf,points:best.slice(1,6)}
+}
+function add(parent,tag,s){let el=document.createElement(tag);el.textContent=s;parent.append(el);return el}
+const pack={
+RU:`Анализ YouTube|От ссылки к конспекту и практическим идеям.|Вставьте ссылку|Раскрытие темы|Основные тезисы|Где это применить|Добавить расшифровку|Вставьте текст видео с таймкодами или без них|▷ Пример|Анализировать →|Здесь появятся ключевая мысль и контекст ролика.|Здесь будут важные фразы из видео и доступные таймкоды.|Здесь появятся способы использовать идеи из ролика.|Проверьте ссылку YouTube.|Добавьте больше текста для анализа.|Не удалось загрузить субтитры. Скопируйте расшифровку из описания YouTube и вставьте её выше.|↓ Скачать конспект|Язык субтитров зависит от YouTube. Вставленный текст сохраняет исходный язык.|Анализируем…|Для учёбы|Сделайте карточку для самопроверки. На обороте запишите мысль «%»|Для обсуждения|Предложите команде найти пример и контрпример для тезиса «%»|Для личного плана|Выберите одно действие на неделю и запишите, как проверите результат. Ориентир — «%»|Повторение с интервалами помогает запоминать материал надолго. Интервалы между занятиями увеличивают постепенно. Повторение через день помогает выявить пробелы в знаниях. Самопроверка укрепляет память лучше, чем перечитывание. После ошибки стоит повторить материал на следующий день.|Очистить|Нет других фраз. Добавьте больше текста.|На занятиях|Составьте расписание повторений на завтра и через неделю. Перед каждым повторением пройдите короткий тест без подсказок.`,
+EN:`YouTube analysis|Turn one video into notes and practical ideas.|Paste a link|Topic overview|Key points|Where to apply it|Add a transcript|Paste the transcript with or without timestamps|▷ Example|Analyze →|The main idea and supporting context will appear here.|Important excerpts and available timestamps will appear here.|Explore ways to put the ideas into practice.|Check the YouTube link.|Add more text for analysis.|Could not load captions. Copy the transcript from the YouTube description and paste it above.|↓ Download notes|Caption languages depend on YouTube. Pasted text stays in its original language.|Analyzing…|Study|Make a flashcard. Put this idea on the back: “%”|Team discussion|Ask your team for an example and a counterexample to this claim: “%”|Personal plan|Choose one action for the week and decide how to measure its impact. Use this idea: “%”|Spaced repetition helps you remember material over time. Gradually increase the intervals between study sessions. Repetition after one day reveals gaps in knowledge. Self-testing strengthens memory more than rereading. After a mistake, review the material the next day.|Clear|No other excerpts. Add more text.|In class|Schedule reviews for tomorrow and next week. Start each session with a short closed-book quiz.`,
+PL:`Analiza YouTube|Zamień film w notatki i praktyczne pomysły.|Wklej link|Omówienie tematu|Główne tezy|Gdzie to zastosować|Dodaj transkrypcję|Wklej tekst ze znacznikami czasu lub bez nich|▷ Przykład|Analizuj →|Tutaj pojawi się główna myśl filmu wraz z kontekstem.|Tutaj pojawią się ważne fragmenty i dostępne znaczniki czasu.|Tutaj znajdziesz sposoby wykorzystania pomysłów z filmu.|Sprawdź link do YouTube.|Dodaj więcej tekstu do analizy.|Nie udało się pobrać napisów. Skopiuj transkrypcję z opisu filmu i wklej ją powyżej.|↓ Pobierz notatki|Dostępność napisów zależy od YouTube. Wklejony tekst zachowuje oryginalny język.|Analizowanie…|Nauka|Przygotuj fiszkę. Na odwrocie zapisz myśl „%”|Dyskusja w zespole|Poproś zespół o przykład i kontrprzykład dla tezy „%”|Plan osobisty|Wybierz jedno działanie na tydzień i ustal, jak zmierzysz efekt. Punkt wyjścia to „%”|Powtórki w odstępach czasu pomagają zapamiętać materiał na dłużej. Stopniowo wydłużaj odstępy między sesjami nauki. Powtórki po jednym dniu ujawniają luki w wiedzy. Samodzielne testy wzmacniają pamięć skuteczniej niż ponowne czytanie. Po błędzie warto powtórzyć materiał następnego dnia.|Wyczyść|Brak innych fragmentów. Dodaj więcej tekstu.|Na zajęciach|Zaplanuj powtórki na jutro i za tydzień. Każdą sesję zacznij od krótkiego testu bez podpowiedzi.`}
+const q=s=>document.querySelector(s),url=q('input'),txt=q('textarea'),msg=q('aside'),out=[...document.querySelectorAll('article:not(:first-child)>div')]
+let L,lang,example=false
+function clearOutput(){
+ msg.textContent='';save.hidden=true
+ out.forEach((el,i)=>{el.className='empty';el.textContent=L[10+i]})
+}
+function setLanguage(code){
+ lang=code.toLowerCase();L=pack[code].split('|');document.documentElement.lang=lang
+ document.title=q('h1').textContent=L[0];q('section p').textContent=L[1]
+ document.querySelectorAll('header button').forEach(b=>b.classList.toggle('active',b.textContent===code))
+ document.querySelectorAll('h2 span').forEach((el,i)=>el.textContent=L[2+i])
+ q('summary').textContent=L[6];txt.placeholder=L[7];demo.textContent=L[8];run.textContent=L[9];save.textContent=L[16];q('small').textContent=L[17];reset.title=L[26]
+ let again=!save.hidden
+ clearOutput()
+ if(example)demo.click();else if(again)run.click()
+}
+document.querySelectorAll('header button').forEach(b=>b.onclick=()=>setLanguage(b.textContent))
+url.oninput=()=>{if(example)txt.value='';example=false;clearOutput()}
+txt.oninput=()=>{example=false;clearOutput()}
+reset.onclick=()=>{url.value=txt.value='';example=false;clearOutput();url.focus()}
+demo.onclick=()=>{example=true;txt.value=L[25];url.value='';q('details').open=true;run.click()}
+run.onclick=async()=>{
+ clearOutput()
+ q('header').inert=q('article').inert=true;run.textContent=L[18]
+ try{
+ let id=url.value.trim()?video(url.value.trim()):null,data
+ if(txt.value.trim())data=parse(txt.value)
+ else if(!id)throw Error(L[13])
+ else try{
+ let res=await fetch('/captions/'+lang+'/'+id,{signal:AbortSignal.timeout(24000)})
+ data=await res.json()
+ }catch{q('details').open=true;throw Error(L[15])}
+ let x=analyze(data)
+ out.forEach(el=>{el.className='';el.replaceChildren()})
+ add(out[0],'strong',x.topic)
+ if(x.points.length>2)add(out[0],'p',x.points.pop().buf)
+ let ul=add(out[1],'ul','')
+ if(!x.points.length)add(out[1],'p',L[27])
+ for(let p of x.points){
+ let li=add(ul,'li','')
+ if(p.time!=null){let a=add(li,id?'a':'span',Math.floor(p.time/60)+':'+String(p.time%60).padStart(2,'0')+' ');if(id)a.href='https://youtu.be/'+id+'?t='+p.time}
+ li.append(p.buf)
+ }
+ let study=/повторени|spaced repetition|powtórki/i.test(data.map(s=>s[1]).join(' '))
+ for(let n of study?[28,19]:[19,21,23].slice(0,1+x.points.length)){
+ add(out[2],'h3',L[n]);add(out[2],'p',L[n+1].replace('%',()=>[x.topic,...x.points.map(p=>p.buf)][(n-19)/2]))
+ }
+ save.hidden=false
+ }catch(e){msg.textContent=e instanceof TypeError?L[13]:e.message}
+ finally{q('header').inert=q('article').inert=false;run.textContent=L[9]}
+}
+save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[url.value,...out.map(o=>o.parentElement.innerText)].join('\n\n')],{type:'text/plain'}));a.download='YouTube-'+lang+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+setLanguage('RU')
+</script></html>
